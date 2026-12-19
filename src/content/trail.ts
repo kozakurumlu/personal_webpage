@@ -55,7 +55,7 @@ export const stops: Stop[] = [
   {
     km: 95,
     title: "In the wet lab",
-    text: "Lately I’ve been wondering whether large language models can develop an intuition for biology. At Engram Biosciences, I’m automating experiments that use organoids to model disease. I grow neural organoids in CMU’s Cohen-Karni Lab.",
+    text: "Lately I’ve been wondering whether large language models can develop an intuition for biology. At a wet lab in South SF, I’m automating experiments that use organoids to model disease. I grow neural organoids in CMU’s Cohen-Karni Lab.",
   },
   {
     km: 100,
