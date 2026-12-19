@@ -1,7 +1,7 @@
 import { blend, Brush, clamp, ellipse, gradient, hash, noise, Palette, smooth } from "./paint";
 
 // Coordinates use an 800-unit high viewport throughout.
-export function sky(c: Brush, w: number, p: number, light: Palette) {
+export function sky(c: Brush, w: number, p: number, light: Palette, compact: boolean) {
   const { sky, haze, sun } = light;
   const night = smooth((p - 6) / 1.1);
   c.fillStyle = gradient(c, 0, 508, sky, blend(sky, haze, 0.38), haze);
@@ -9,18 +9,28 @@ export function sky(c: Brush, w: number, p: number, light: Palette) {
 
   if (night > 0) {
     c.fillStyle = "#fff7d7";
-    for (let i = 1; i < 350; i++) {
+    const stars = compact ? 145 : 350;
+    for (let i = 1; i < stars; i++) {
       c.globalAlpha = night * (0.23 + 0.65 * hash(i + 47));
       const radius = 0.4 + 1.15 * hash(i + 78) ** 5;
       ellipse(c, w * hash(i + 672), 475 * hash(i + 943), radius, radius);
     }
     c.globalAlpha = 1;
-    const x = w * (0.12 + 0.09 * night),
-      y = 420 - 112 * night;
+    // On phones the space beside the kilometre label stays clear even when
+    // the paragraph wraps. Keep the crescent there as the night rolls in.
+    const x = compact ? w * (0.08 + 0.045 * night) : w * (0.12 + 0.09 * night);
+    const y = compact ? (w > 800 ? 275 : 142 - 24 * night) : 420 - 112 * night;
+    c.save();
+    c.translate(x, y);
+    if (compact) {
+      const scale = Math.min(0.75, (0.05 * w) / 28);
+      c.scale(scale, scale);
+    }
     c.beginPath();
-    c.arc(x, y, 28, -0.65, 3.72);
-    c.bezierCurveTo(x - 22, y + 14, x + 13, y + 19, x + 28 * Math.cos(-0.65), y + 28 * Math.sin(-0.65));
+    c.arc(0, 0, 28, -0.65, 3.72);
+    c.bezierCurveTo(-22, 14, 13, 19, 28 * Math.cos(-0.65), 28 * Math.sin(-0.65));
     c.fill();
+    c.restore();
   }
 
   const sunX = w * (0.5 + 0.32 * Math.sin(0.88 * p + 0.43));
@@ -36,13 +46,14 @@ export function sky(c: Brush, w: number, p: number, light: Palette) {
   }
 
   c.globalAlpha = 0.48 * (1 - night);
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; night < 1 && i < 20; i++) {
     const x = (((hash(i + 22) * 1.7 + p * 0.063) % 1.7) - 0.35) * w;
     const y = 230 + hash(i + 138) * 179;
     const breadth = 52 + hash(32 + i) * 124;
+    if (x + breadth < 0 || x - breadth > w) continue;
     c.fillStyle = i % 3 ? haze : blend(haze, light.far, 0.43);
     c.beginPath();
-    for (let n = -55; n <= 55; n++) {
+    for (let n = -55; n <= 55; n += compact ? 2 : 1) {
       const high = Math.max(0, 1 - Math.abs(n) / 55);
       c.lineTo(
         x + (breadth * n) / 55,
@@ -52,19 +63,35 @@ export function sky(c: Brush, w: number, p: number, light: Palette) {
     c.fill();
   }
   c.globalAlpha = 1;
-  if (p < 6.5) {
-    c.strokeStyle = light.ink;
-    c.lineWidth = 1.5;
-    for (let i = 0; i < 5; i++) {
-      const x = w * (0.34 + 0.26 * Math.sin(p * 1.25)) - 26 * i;
-      const y = 375 - i * 8 + 23 * Math.sin(p * 2 + i * 0.7);
-      const flap = 5 * Math.sin(p * 17 + i) - 2;
-      c.beginPath();
-      c.moveTo(x - 8, y + flap);
-      c.quadraticCurveTo(x - 2, y - 3, x, y);
-      c.quadraticCurveTo(x + 2, y - 3, x + 8, y + flap);
-      c.stroke();
-    }
+}
+
+export function birds(c: Brush, w: number, p: number, light: Palette, compact: boolean) {
+  if (p >= 6.5) return;
+  c.strokeStyle = light.ink;
+  c.lineWidth = 1.5;
+  const glide = Math.sin(p * 1.25);
+  // In portrait the flock crosses the valley below the links. In landscape
+  // it stays in the open sky to the left of the wide text panel.
+  const sideways = compact && w > 800;
+  const lead = sideways
+    ? w * (0.121 + 0.014 * glide)
+    : compact
+      ? w * (0.55 + 0.09 * glide)
+      : w * (0.34 + 0.26 * glide);
+  for (let i = 0; i < 5; i++) {
+    const drift = Math.sin(p * 2 + i * 0.7);
+    const x = lead - (compact ? 21 : 26) * i;
+    const y = sideways
+      ? 268 - i * 9 + 18 * drift
+      : compact
+        ? 427 - i * 3 + 8 * drift
+        : 375 - i * 8 + 23 * drift;
+    const flap = 5 * Math.sin(p * 17 + i) - 2;
+    c.beginPath();
+    c.moveTo(x - 8, y + flap);
+    c.quadraticCurveTo(x - 2, y - 3, x, y);
+    c.quadraticCurveTo(x + 2, y - 3, x + 8, y + flap);
+    c.stroke();
   }
 }
 

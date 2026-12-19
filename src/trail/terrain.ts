@@ -4,8 +4,12 @@ import { runner } from "./runner";
 
 // Ink stamps are generated from seeded branches. The alpha masks are shared
 // across depths, with new pigment mixed for each frame's light.
-function firs() {
-  const mask = paper(4 * 240, 540);
+function firs(compact: boolean) {
+  const width = compact ? 144 : 240;
+  const height = compact ? 324 : 540;
+  const mask = paper(4 * width, height);
+  mask.scale(width / 240, height / 540);
+  const segments = compact ? 12 : 32;
   for (let i = 0; i < 4; i++) {
     mask.save();
     mask.translate(120 + i * 240, 0);
@@ -22,28 +26,32 @@ function firs() {
       const drop = 10 + hash(j + 225) * (10 + Math.abs(reach) * 0.52);
       mask.beginPath();
       mask.moveTo(0, y);
-      for (let f = 0; f <= 32; f++) {
-        const t = f / 32;
+      for (let f = 0; f <= segments; f++) {
+        const t = f / segments;
         const length = hash(j * 87 + f) * Math.min(31, 12 + 0.25 * Math.abs(reach)) * (1 - t * 0.7);
         mask.lineTo(reach * t, y + drop * (1 - (1 - t) ** 2) - length);
       }
-      for (let f = 32; f >= 0; f--) {
-        const t = f / 32;
+      for (let f = segments; f >= 0; f--) {
+        const t = f / segments;
         mask.lineTo(reach * t, y + drop * (1 - (1 - t) ** 2) + hash(j * 56 + f) * 16);
       }
       mask.fill();
     }
     mask.restore();
   }
-  const ink = paper(960, 540);
-  return (color: string) => {
+  const ink = paper(4 * width, height);
+  let lastColor: string;
+  const tint = (color: string) => {
+    if (color === lastColor) return ink.canvas;
+    lastColor = color;
     ink.globalCompositeOperation = "copy";
     ink.drawImage(mask.canvas, 0, 0);
     ink.globalCompositeOperation = "source-in";
     ink.fillStyle = color;
-    ink.fillRect(0, 0, 960, 540);
+    ink.fillRect(0, 0, 4 * width, height);
     return ink.canvas;
   };
+  return { width, height, tint };
 }
 
 function grasses() {
@@ -73,8 +81,8 @@ function bend(t: number) {
   return 3.4 * Math.sin(t * 0.218) + 1.8 * Math.sin(t * 0.38 - 1.4) + 5.8 * Math.sin(t * 0.09 + 0.55);
 }
 
-export function terrain() {
-  const pigment = firs(),
+export function terrain(compact: boolean) {
+  const trees = firs(compact),
     brush = grasses();
   return function foreground(c: Brush, w: number, p: number, colors: Palette) {
     const { ink, meadow, path, slope, sun, haze } = colors;
@@ -90,7 +98,7 @@ export function terrain() {
     const clearing = smooth((p - 7) / 0.55);
     // The gate stands slightly behind the runner at the end of the last leg.
     const gateDepth = 4.58 + (8 - p) * 6;
-    const silhouette = pigment(ink);
+    const silhouette = trees.tint(ink);
     const tuft = brush(blend(ink, meadow, 0.16));
     const sand = blend(path, haze, 0.22);
     const shadow = blend(path, meadow, 0.44);
@@ -120,7 +128,7 @@ export function terrain() {
     c.fill();
     c.fillStyle = haze;
     c.globalAlpha = daylight * 0.48;
-    for (let i = 1; i < 185; i++) {
+    for (let i = 1; daylight > 0 && i < 185; i += compact ? 3 : 1) {
       c.fillRect(w * (hash(i + 8) * 0.74 + 0.11), 505 + hash(i + 765) * 86, hash(i * 3) * 45, 1);
     }
     c.globalAlpha = 1;
@@ -150,24 +158,25 @@ export function terrain() {
     c.lineTo(0, 800);
     c.fill();
     // Grouped trees along the valley edges, with soft receding contours.
-    for (let i = 0; i < 380; i++) {
+    for (let i = 0; daylight < 1 && i < 380; i += compact ? 3 : 1) {
       const u = (hash(i + 133) + p * 0.036) % 1;
       const edge = smooth((Math.abs(u - 0.5) - 0.09) * 3);
       const y = 551 + edge * 84 + hash(i * 5) * 21;
       const h = edge * (42 + hash(i * 11) * 130);
       if (h < 2) continue;
       c.globalAlpha = edge * (0.72 - daylight * 0.72);
-      c.drawImage(silhouette, (i % 4) * 240, 0, 240, 540, u * w - h * 0.2, y - h, h * 0.4, h);
+      c.drawImage(silhouette, (i % 4) * trees.width, 0, trees.width, trees.height, u * w - h * 0.2, y - h, h * 0.4, h);
     }
     c.globalAlpha = 1;
     // A tapered ribbon with two rough verges and sunlit worn centre.
+    const samples = compact ? 100 : 260;
     for (const edge of [1.52, 1.27, 0.91]) {
       c.fillStyle = edge > 1.4 ? shadow : edge > 1 ? path : sand;
       c.beginPath();
       for (const side of [-1, 1]) {
-        for (let i = 0; i <= 260; i++) {
-          const k = side === -1 ? i : 260 - i;
-          const z = 3.22 * Math.pow(43, k / 260);
+        for (let i = 0; i <= samples; i++) {
+          const k = side === -1 ? i : samples - i;
+          const z = 3.22 * Math.pow(43, k / samples);
           const jag = noise((z + metres) * 4 + side * 247) * 0.26 + noise((z + metres) * 15) * 0.09;
           c.lineTo(center(z) + side * (edge + jag) * scale(z), elevation(z));
         }
@@ -179,7 +188,10 @@ export function terrain() {
     // descending depth. Each sample lives at a fixed position in world space.
     const start = Math.floor((metres + 114) * 8);
     const end = Math.floor((metres + 3.24) * 8);
-    for (let i = start; i > end; i--) {
+    // Sample a fixed subset of the world on narrow screens. Aligning to the
+    // world grid keeps the same plants in view as the camera advances.
+    const step = compact ? 3 : 1;
+    for (let i = start - (start % step); i > end; i -= step) {
       const z = i / 8 - metres;
       const s = scale(z),
         x = center(z),
@@ -198,15 +210,14 @@ export function terrain() {
           smooth(lateral - 2.1 - near * (2.2 - forest * 1.6)) *
           (1 - clearing * smooth((14 - z) / 7));
         if (tx > -pineWidth && tx < w + pineWidth && cover > 0) {
-          const h = Math.min(
-            pineHeight,
-            ty - (190 + 305 * (1 - clamp(Math.abs(tx - w / 2) / (w * 0.4)))),
-          );
+          const middle = 1 - clamp(Math.abs(tx - w / 2) / (w * 0.4));
+          const treeTop = compact ? 355 + 140 * middle : 190 + 305 * middle;
+          const h = Math.min(pineHeight, ty - treeTop);
           c.globalAlpha *=
             (0.3 + 0.7 * smooth((48 - z) / 40)) * cover * (1 - daylight * smooth((z - 9) / 8));
           c.fillStyle = ink + "80";
           ellipse(c, tx, ty, pineWidth * 0.41, h * 0.028);
-          c.drawImage(silhouette, (i % 4) * 240, 0, 240, 540, tx - h * 0.21, ty - h, h * 0.42, h);
+          c.drawImage(silhouette, (i % 4) * trees.width, 0, trees.width, trees.height, tx - h * 0.21, ty - h, h * 0.42, h);
           c.globalAlpha = smooth((114 - z) / 34);
         }
         if (night > 0 && z > 30 && z < 66 && hash(seed + 4) < 0.57) {
@@ -260,7 +271,7 @@ export function terrain() {
           }
         }
       }
-      if (z >= 5 && z < 5.125) {
+      if (z >= 5 && z < 5 + step / 8) {
         c.globalAlpha = 1;
         if (p > 7.18) finish(c, w, p, center(gateDepth), elevation(gateDepth), gateDepth);
         runner(c, center(5), elevation(5), metres);
@@ -271,15 +282,16 @@ export function terrain() {
     for (const side of [-1, 1]) {
       for (let i = 0; i < 11; i++) {
         const t = (i / 11 + p * 0.47) % 1;
-        const h = (135 + hash(754 + i * side) * 380) * (1 - daylight * 0.66) * (0.6 + t * 0.8);
+        const fullHeight = (135 + hash(754 + i * side) * 380) * (1 - daylight * 0.66) * (0.6 + t * 0.8);
+        const h = compact ? Math.min(fullHeight, 345 + t * 115) : fullHeight;
         const x = w * (0.5 + side * (0.29 + t * 0.4));
         c.globalAlpha = smooth(t * 5) * smooth((1 - t) * 6) * (1 - daylight * 0.5) * (1 - clearing);
         c.drawImage(
           silhouette,
-          (i % 4) * 240,
+          (i % 4) * trees.width,
           0,
-          240,
-          540,
+          trees.width,
+          trees.height,
           x - h * 0.22,
           700 + t * 115 - h,
           h * 0.44,

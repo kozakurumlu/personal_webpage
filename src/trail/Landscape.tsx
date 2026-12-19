@@ -1,79 +1,109 @@
 import { memo, useLayoutEffect, useRef } from "react";
-import { clamp, light, paper } from "./paint";
-import { mountainView, ridges, sky } from "./skyline";
-import { terrain } from "./terrain";
+import { createScene, type View } from "./scene";
 
-function grain() {
-  const c = paper(256, 256);
-  const pixels = c.createImageData(256, 256);
-  for (let i = 0; i < pixels.data.length; i += 4) {
-    const n = Math.random();
-    pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = n > 0.5 ? 255 : 0;
-    pixels.data[i + 3] = Math.floor(Math.abs(n - 0.5) ** 2 * 110);
+function painter(host: HTMLDivElement, initial: View) {
+  const canvas = document.createElement("canvas");
+  host.replaceChildren(canvas);
+  let worker: Worker | undefined;
+  let local: ReturnType<typeof createScene> | undefined;
+  let view = initial;
+
+  // A transferred canvas can't be reused if a worker fails to load. Replace it
+  // with a fresh canvas and keep the scroll position on the main thread.
+  function fallback() {
+    worker?.terminate();
+    worker = undefined;
+    const replacement = document.createElement("canvas");
+    host.replaceChildren(replacement);
+    local = createScene(replacement);
+    local.update(view);
   }
-  c.putImageData(pixels, 0, 0);
-  return c.canvas;
+  if (
+    initial.compact &&
+    typeof Worker !== "undefined" &&
+    typeof OffscreenCanvas !== "undefined" &&
+    typeof canvas.transferControlToOffscreen === "function"
+  ) {
+    try {
+      worker = new Worker(new URL("./scene.worker.ts", import.meta.url), { type: "module" });
+      worker.onerror = fallback;
+      const surface = canvas.transferControlToOffscreen();
+      worker.postMessage({ canvas: surface, view }, [surface]);
+    } catch {
+      fallback();
+    }
+  } else {
+    local = createScene(canvas);
+    local.update(view);
+  }
+  return {
+    update(next: View) {
+      view = next;
+      if (worker) worker.postMessage({ view });
+      else local!.update(view);
+    },
+    dispose() {
+      worker?.terminate();
+      local?.dispose();
+    },
+  };
 }
 
 export default memo(function Landscape({ position }: { position: number }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLDivElement>(null);
   const draw = useRef<(p: number) => void>();
   const current = useRef(position);
   useLayoutEffect(() => {
-    const node = canvas.current!;
-    const c = node.getContext("2d", { alpha: false })!;
-    const foreground = terrain();
-    const texture = c.createPattern(grain(), "repeat")!;
+    const node = host.current!;
+    const phone = matchMedia("(max-width: 760px), (max-width: 960px) and (max-height: 500px)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let lastTime = 0;
-    let progress = current.current;
-    let target = progress;
-    let w = 0;
-    let ranges: ReturnType<typeof ridges>;
-
-    function render(time: number) {
-      frame = 0;
-      const dt = clamp((time - lastTime) / 60);
-      lastTime = time;
-      const diff = target - progress;
-      const speed = Math.max(0.084, Math.abs(diff) * 0.2);
-      progress += Math.sign(diff) * Math.min(speed * dt, Math.abs(diff) * (1 - Math.exp(-dt * 0.95)));
-      if (reduced.matches || Math.abs(target - progress) < 0.0005) progress = target;
-      const colors = light(progress);
-      c.setTransform(node.height / 800, 0, 0, node.height / 800, 0, 0);
-      sky(c, w, progress, colors);
-      mountainView(c, ranges, progress, colors);
-      foreground(c, w, progress, colors);
-      c.resetTransform();
-      c.fillStyle = texture;
-      c.fillRect(0, 0, node.width, node.height);
-      if (progress !== target) frame = requestAnimationFrame(render);
+    function measure(): View {
+      const compact = phone.matches;
+      const dpr = Math.min(window.devicePixelRatio, compact ? 1.25 : 1.75, 1800 / node.clientWidth);
+      return {
+        compact,
+        width: Math.max(1, Math.round(node.clientWidth * dpr)),
+        height: Math.max(1, Math.round(node.clientHeight * dpr)),
+        position: current.current,
+        reduced: reduced.matches,
+      };
     }
+    let view = measure();
+    const scene = painter(node, view);
     draw.current = (p) => {
-      target = reduced.matches ? Math.round(p) : p;
-      if (!frame && target !== progress) frame = requestAnimationFrame(render);
+      if (p === view.position && reduced.matches === view.reduced) return;
+      view = { ...view, position: p, reduced: reduced.matches };
+      scene.update(view);
     };
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio, 1.75, 1800 / node.clientWidth);
-      node.width = Math.max(1, Math.round(node.clientWidth * dpr));
-      node.height = Math.max(1, Math.round(node.clientHeight * dpr));
-      w = (800 * node.width) / node.height;
-      ranges = ridges(w);
-      cancelAnimationFrame(frame);
-      render(performance.now());
+      const next = measure();
+      if (next.width === view.width && next.height === view.height && next.compact === view.compact) return;
+      view = next;
+      scene.update(view);
     }
-    resize();
-    const observer = new ResizeObserver(resize);
+    // Collapsing mobile browser chrome can cause a resize on every scroll tick.
+    // Stretch the current frame until the height settles, then rebuild once.
+    let timer: number;
+    let lastWidth = node.clientWidth;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(timer);
+      if (phone.matches && lastWidth === node.clientWidth) {
+        timer = window.setTimeout(resize, 100);
+      } else {
+        lastWidth = node.clientWidth;
+        resize();
+      }
+    });
     observer.observe(node);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      scene.dispose();
     };
   }, []);
   useLayoutEffect(() => {
     current.current = position;
     draw.current?.(position);
   }, [position]);
-  return <canvas className="landscape" ref={canvas} aria-hidden="true" />;
+  return <div className="landscape" ref={host} aria-hidden="true" />;
 });

@@ -1,4 +1,4 @@
-export type Brush = CanvasRenderingContext2D;
+export type Brush = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 export const tau = Math.PI * 2;
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -20,6 +20,7 @@ export function noise(x: number) {
 }
 
 export function paper(width: number, height: number) {
+  if (typeof document === "undefined") return new OffscreenCanvas(width, height).getContext("2d")!;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;

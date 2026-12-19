@@ -98,7 +98,7 @@ export default function Index() {
           className={index ? "story" : "story intro"}
           aria-live="polite"
           style={{
-            translate: `0 ${(index - position) * 9}svh`,
+            translate: `0 calc(${index - position} * var(--story-travel, 9svh))`,
             opacity: 1 - Math.pow(2 * Math.abs(index - position), 4) * 0.9,
           }}
         >
