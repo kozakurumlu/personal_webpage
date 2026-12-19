@@ -19,7 +19,6 @@ function painter(host: HTMLDivElement, initial: View) {
     local.update(view);
   }
   if (
-    initial.compact &&
     typeof Worker !== "undefined" &&
     typeof OffscreenCanvas !== "undefined" &&
     typeof canvas.transferControlToOffscreen === "function"

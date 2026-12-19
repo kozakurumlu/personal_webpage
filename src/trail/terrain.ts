@@ -84,7 +84,8 @@ function bend(t: number) {
 export function terrain(compact: boolean) {
   const trees = firs(compact),
     brush = grasses();
-  return function foreground(c: Brush, w: number, p: number, colors: Palette) {
+  return function foreground(c: Brush, w: number, p: number, colors: Palette, scaleFactor = 1) {
+    const fineDetail = scaleFactor > 0.7;
     const { ink, meadow, path, slope, sun, haze } = colors;
     const metres = p * 6.0;
     const camera = bend(metres + 5);
@@ -169,7 +170,7 @@ export function terrain(compact: boolean) {
     }
     c.globalAlpha = 1;
     // A tapered ribbon with two rough verges and sunlit worn centre.
-    const samples = compact ? 100 : 260;
+    const samples = compact || !fineDetail ? 100 : 260;
     for (const edge of [1.52, 1.27, 0.91]) {
       c.fillStyle = edge > 1.4 ? shadow : edge > 1 ? path : sand;
       c.beginPath();
@@ -193,6 +194,9 @@ export function terrain(compact: boolean) {
     const step = compact ? 3 : 1;
     for (let i = start - (start % step); i > end; i -= step) {
       const z = i / 8 - metres;
+      // Keep the near silhouettes stable. At low resolution the distant
+      // trees overlap heavily and the smallest flowers are subpixel.
+      if (!fineDetail && z > 36 && i % 2) continue;
       const s = scale(z),
         x = center(z),
         y = elevation(z);
@@ -209,7 +213,7 @@ export function terrain(compact: boolean) {
           smooth((0.42 + 0.32 * forest - daylight * 0.34 - near * 0.22 - hash(seed + 14)) * 7) *
           smooth(lateral - 2.1 - near * (2.2 - forest * 1.6)) *
           (1 - clearing * smooth((14 - z) / 7));
-        if (tx > -pineWidth && tx < w + pineWidth && cover > 0) {
+        if (tx > -pineWidth && tx < w + pineWidth && cover > 0 && (daylight < 1 || z < 17)) {
           const middle = 1 - clamp(Math.abs(tx - w / 2) / (w * 0.4));
           const treeTop = compact ? 355 + 140 * middle : 190 + 305 * middle;
           const h = Math.min(pineHeight, ty - treeTop);
@@ -226,7 +230,7 @@ export function terrain(compact: boolean) {
           ellipse(c, tx, ty, hash(seed) * 1.9 + 0.35, 1.3);
           c.globalAlpha = 1;
         }
-        if (z > 36) continue;
+        if (z > 36 || (!fineDetail && z > 14 && i % 2)) continue;
         // Keep vegetation off the cleared strip across the finish chute.
         c.globalAlpha *= 1 - clearing * smooth((6 - z) * 0.85);
         for (let n = 0; n < (z < 14 ? 7 : 2); n++) {
@@ -257,7 +261,7 @@ export function terrain(compact: boolean) {
             c.fill();
           } else {
             c.drawImage(tuft, u - size * 1.4, v - size, size * 2.8, size * 1.16);
-            if (hash(key + 13) < 0.27 && night < 0.7) {
+            if (hash(key + 13) < 0.27 && night < 0.7 && (fineDetail || z < 10)) {
               c.fillStyle = flowers;
               for (let f = 0; f < 5; f++)
                 ellipse(

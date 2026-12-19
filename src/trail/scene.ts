@@ -1,4 +1,4 @@
-import { type Brush, clamp, light, paper } from "./paint";
+import { type Brush, light, paper } from "./paint";
 import { birds, mountainView, ridges, sky } from "./skyline";
 import { terrain } from "./terrain";
 
@@ -22,7 +22,7 @@ export type View = {
   position: number;
 };
 
-// The same painter runs in a worker on supported phones and locally elsewhere.
+// The same painter runs in the worker and the main-thread fallback.
 export function createScene(node: HTMLCanvasElement | OffscreenCanvas) {
   const c = node.getContext("2d", { alpha: false }) as Brush;
   const texture = c.createPattern(grain(), "repeat")!;
@@ -34,50 +34,84 @@ export function createScene(node: HTMLCanvasElement | OffscreenCanvas) {
   let progress = 0;
   let w = 0;
 
-  function render(time: number) {
-    frame = 0;
-    const { compact, reduced, position } = view;
-    const target = reduced ? Math.round(position) : position;
-    const dt = clamp((time - lastTime) / 60);
-    lastTime = time;
-    const diff = target - progress;
-    if (compact) {
-      // Ease in real time so a dropped frame doesn't slow the entire journey.
-      progress += diff * (1 - Math.exp(-dt * 1.2));
-    } else {
-      const speed = Math.max(0.084, Math.abs(diff) * 0.2);
-      progress += Math.sign(diff) * Math.min(speed * dt, Math.abs(diff) * (1 - Math.exp(-dt * 0.95)));
+  let motionScale = 1;
+  let missedFrames = 0;
+  let restoreTimer: ReturnType<typeof setTimeout>;
+
+  // The geometry stays in world coordinates when the pixel budget changes.
+  function paint(scale: number) {
+    const { width, height, compact } = view;
+    const pixelWidth = Math.max(1, Math.round(width * scale));
+    const pixelHeight = Math.max(1, Math.round(height * scale));
+    if (node.width !== pixelWidth || node.height !== pixelHeight) {
+      node.width = pixelWidth;
+      node.height = pixelHeight;
     }
-    if (reduced || Math.abs(target - progress) < (compact ? 0.002 : 0.0005)) progress = target;
     const colors = light(progress);
-    c.setTransform(node.height / 800, 0, 0, node.height / 800, 0, 0);
+    c.setTransform(pixelWidth / w, 0, 0, pixelHeight / 800, 0, 0);
     sky(c, w, progress, colors, compact);
     if (!compact) birds(c, w, progress, colors, false);
     mountainView(c, ranges, progress, colors);
     if (compact) birds(c, w, progress, colors, true);
-    foreground(c, w, progress, colors);
+    foreground(c, w, progress, colors, scale);
     c.resetTransform();
     c.fillStyle = texture;
-    c.fillRect(0, 0, node.width, node.height);
-    if (progress !== target) frame = requestAnimationFrame(render);
+    c.fillRect(0, 0, pixelWidth, pixelHeight);
+  }
+
+  function render(time: number) {
+    frame = 0;
+    const { width, height, reduced, position } = view;
+    const target = reduced ? Math.round(position) : position;
+    const elapsed = time - lastTime;
+    lastTime = time;
+    // Only lower resolution during motion if frames repeatedly miss budget.
+    if (elapsed > 0 && elapsed < 150) {
+      // Tolerate isolated stalls, but respond to alternating 16/33 ms frames.
+      missedFrames = Math.max(0, missedFrames + (elapsed > 25 ? 1 : -0.25));
+      if (missedFrames >= 3) {
+        const floor = Math.min(1, Math.max(0.45, Math.sqrt(360000 / (width * height))));
+        motionScale = Math.max(floor, motionScale * 0.68);
+        missedFrames = 0;
+      }
+    }
+    // Native scrolling already eases the input. Only smooth out wheel jitter.
+    progress += (target - progress) * (1 - Math.exp(-Math.max(0, elapsed) / 34));
+    if (reduced || Math.abs(target - progress) < 0.002) progress = target;
+    paint(reduced ? 1 : motionScale);
+    if (progress !== target) {
+      frame = requestAnimationFrame(render);
+    } else if (!reduced && motionScale < 1) {
+      restoreTimer = setTimeout(() => paint(1), 90);
+    }
   }
 
   function update(next: View) {
-    const resize = !view || next.width !== view.width || next.height !== view.height;
-    if (!view) progress = next.position;
+    const resize =
+      !view || next.width !== view.width || next.height !== view.height || next.compact !== view.compact;
     if (next.compact !== view?.compact) foreground = terrain(next.compact);
     view = next;
+    const target = next.reduced ? Math.round(next.position) : next.position;
     if (resize) {
-      node.width = next.width;
-      node.height = next.height;
-      w = (800 * node.width) / node.height;
+      clearTimeout(restoreTimer);
+      motionScale = 1;
+      missedFrames = 0;
+      w = (800 * next.width) / next.height;
       ranges = ridges(w);
       if (frame) cancelAnimationFrame(frame);
-      render(performance.now());
-    } else if (!frame && (next.reduced ? Math.round(next.position) : next.position) !== progress) {
+      frame = 0;
+      progress = target;
+      paint(1);
+    } else if (!frame && target !== progress) {
+      clearTimeout(restoreTimer);
       lastTime = performance.now();
       frame = requestAnimationFrame(render);
     }
   }
-  return { update, dispose: () => cancelAnimationFrame(frame) };
+
+  function dispose() {
+    cancelAnimationFrame(frame);
+    clearTimeout(restoreTimer);
+  }
+  return { update, dispose };
 }
