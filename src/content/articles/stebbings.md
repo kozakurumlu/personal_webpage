@@ -1,7 +1,7 @@
 ---
 title: Harry Stebbings: Founder of 20VC
 date: 2025-11-01
-tags: [Entrepreneurship, Interview]
+tags: [Interviews]
 summary: On distribution and direct action.
 draft: false
 ---

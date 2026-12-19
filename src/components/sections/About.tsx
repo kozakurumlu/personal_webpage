@@ -28,7 +28,7 @@ const About = () => {
               </a>
             </Button>
             <Button variant="outline" size="sm" className="focus-ring" asChild>
-              <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/cv" target="_blank" rel="noopener noreferrer">
                 CV
               </a>
             </Button>

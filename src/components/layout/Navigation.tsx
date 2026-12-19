@@ -7,7 +7,8 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navigationItems = [
-    { href: "/", label: "Home" },
+    { href: "/", label: "Trail" },
+    { href: "/cv", label: "CV" },
     { href: "/articles", label: "Articles" },
     { href: "/projects", label: "Projects" },
     { href: "/contact", label: "Contact" },

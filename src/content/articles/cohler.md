@@ -1,7 +1,7 @@
 ---
 title: Matt Cohler: LinkedIn, Facebook, Benchmark
 date: 2026-01-14
-tags: [Interview, Entrepreneurship]
+tags: [Interviews]
 summary: On failure, luck, hiring, founders, and why Silicon Valley still wins.
 draft: false
 ---

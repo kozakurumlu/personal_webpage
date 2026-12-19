@@ -1,92 +1,42 @@
-import Navigation from "@/components/layout/Navigation";
-import Footer from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
-import { articlesBySlug } from "@/lib/content";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Archive } from "@/components/Archive";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
+import { articles } from "@/lib/content";
+import NotFound from "./NotFound";
 
-const ArticleDetail = () => {
+export default function ArticleDetail() {
   const { slug } = useParams();
-
-  const article = useMemo(() => (slug ? articlesBySlug[slug] : undefined), [slug]);
-
-  useEffect(() => {
-    document.title = article?.meta.title ? `${article.meta.title} - Koza Kurumlu` : "Article - Koza Kurumlu";
-  }, [article?.meta.title]);
-
-  if (!article) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Navigation />
-        <main className="mx-auto max-w-4xl px-6 py-16">
-          <Button variant="outline" className="focus-ring" asChild>
-            <a href="/articles">← Back to Articles</a>
-          </Button>
-          <div className="mt-8 text-muted-foreground">Article not found.</div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
+  const article = articles.find((item) => item.slug === slug);
+  if (!article) return <NotFound />;
+  const { meta, readingTimeMin, body } = article;
+  const list = articles.filter((item) => item.slug !== "disclaimer");
+  const next = list[(list.indexOf(article) + 1) % list.length];
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      <main className="mx-auto max-w-4xl px-6 py-16">
-        {/* Back button */}
-        <div className="mb-8">
-          <Button variant="ghost" size="sm" className="focus-ring -ml-3" asChild>
-            <a href="/articles">← Back to Articles</a>
-          </Button>
-        </div>
-
-        <article className="max-w-2xl">
-          {/* Article header */}
-          <header className="mb-12">
-            <h1 className="text-display mb-6">
-              {article.meta.title}
-            </h1>
-            
-            <div className="flex flex-wrap items-center gap-4 mb-6 text-small text-muted-foreground">
-              {article.meta.date && (
-                <time dateTime={article.meta.date}>
-                  {new Date(article.meta.date).toLocaleDateString('en-US', { 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                  })}
-                </time>
-              )}
-            </div>
-            
-            <div className="flex flex-wrap gap-2">
-              {(article.meta.tags ?? []).map(tag => (
-                <Badge key={tag} variant="outline" className="text-micro">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </header>
-          
-          {/* Article content */}
-          <MarkdownRenderer markdown={article.body} className="prose" />
-        </article>
-
-        {/* Back to articles */}
-        <div className="mt-16 pt-8 border-t border-border-light">
-          <Button variant="outline" className="focus-ring" asChild>
-            <a href="/articles">← Back to Articles</a>
-          </Button>
-        </div>
-      </main>
-      
-      <Footer />
-    </div>
+    <Archive type="letter" title={meta.title}>
+      <div className="reading-line">
+        <a href="/essays">
+          <ArrowLeft size={16} />
+          All essays
+        </a>
+        <span>
+          {meta.date &&
+            new Date(meta.date).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}{" "}
+          · {readingTimeMin} min read
+        </span>
+      </div>
+      <MarkdownRenderer markdown={body} className="reading" />
+      {next && next !== article && (
+        <a className="read-next" href={"/essays/" + next.slug}>
+          Next · {next.meta.title}
+          <ArrowRight />
+        </a>
+      )}
+    </Archive>
   );
-};
-
-export default ArticleDetail;
-
+}
