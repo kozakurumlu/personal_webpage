@@ -55,12 +55,12 @@ export const stops: Stop[] = [
   {
     km: 95,
     title: "In the wet lab",
-    text: "Lately I’ve been wondering whether large language models can develop an intuition for biology. At a wet lab in South SF, I’m automating experiments that use organoids to model disease. I grow neural organoids in CMU’s Cohen-Karni Lab.",
+    text: "Lately I’ve been wondering whether large language models can develop an intuition for biology. At Stealth Biotech, I’m automating experiments that use organoids to model disease. I grow neural organoids in CMU’s Cohen-Karni Lab.",
   },
   {
     km: 100,
-    title: "You made it.",
-    text: "I spent much of my gap year reading philosophy and novels, trying to understand why I run ultras. The race ends here. I’m still chasing the answer.",
+    title: "Is this the end?",
+    text: "I spent much of my gap year figuring out how to run 100 kilometres. But between runs, I read novels and philosophy to understand the why, which I'm still chasing.",
     links: [
       ["Read my Essays", "/essays"],
       ["Get in touch", "/contact"],

@@ -26,7 +26,7 @@ html:has(.trail)::-webkit-scrollbar {
 .trail-view.night {
   color: #fff4df;
 }
-html:has(.trail) {
+html:has(.trail:not([data-restarting])) {
   scroll-snap-type: y mandatory;
 }
 .waypoint {

@@ -93,13 +93,14 @@ export function createScene(node: HTMLCanvasElement | OffscreenCanvas) {
     view = next;
     const target = next.reduced ? Math.round(next.position) : next.position;
     if (resize) {
-      clearTimeout(restoreTimer);
       motionScale = 1;
       missedFrames = 0;
       w = (800 * next.width) / next.height;
       ranges = ridges(w);
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
+    }
+    // Restart at sunrise without animating backwards through every stop.
+    if (resize || (target === 0 && (progress !== 0 || frame))) {
+      cancelMotion();
       progress = target;
       paint(1);
     } else if (!frame && target !== progress) {
@@ -109,9 +110,10 @@ export function createScene(node: HTMLCanvasElement | OffscreenCanvas) {
     }
   }
 
-  function dispose() {
+  function cancelMotion() {
     cancelAnimationFrame(frame);
+    frame = 0;
     clearTimeout(restoreTimer);
   }
-  return { update, dispose };
+  return { update, dispose: cancelMotion };
 }

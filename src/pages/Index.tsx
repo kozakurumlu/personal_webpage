@@ -11,6 +11,7 @@ const distance = (km: number) => Math.round(km) + "K";
 export default function Index() {
   const route = useRef<HTMLElement>(null);
   const guide = useRef<HTMLDialogElement>(null);
+  const atFinish = useRef(false);
   const [position, setPosition] = useState(0);
   const leg = Math.floor(position);
   const index = Math.round(position);
@@ -23,6 +24,21 @@ export default function Index() {
 
   function goTo(target: number, smooth = false) {
     guide.current?.close();
+    atFinish.current = false;
+    if (target === 0) {
+      // Bypass intermediate snap stops and cancel any in-flight finish scroll.
+      const trail = route.current!;
+      trail.dataset.restarting = "";
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setPosition(0);
+      requestAnimationFrame(() => {
+        if (trail.isConnected && window.scrollY !== 0) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        delete trail.dataset.restarting;
+      });
+      return;
+    }
     const animate = smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({
       top: Math.ceil((length() * target) / last),
@@ -33,16 +49,16 @@ export default function Index() {
   useEffect(() => {
     let frame = 0;
     let previousLength = length();
-    let atFinish = false;
     const measure = () => {
       frame = 0;
+      if (route.current?.hasAttribute("data-restarting")) return;
       const routeLength = length();
-      if (routeLength !== previousLength && atFinish) {
+      if (routeLength !== previousLength && atFinish.current) {
         window.scrollTo({ top: routeLength, behavior: "instant" });
       }
       previousLength = routeLength;
-      atFinish = window.scrollY >= routeLength - 1;
-      setPosition(atFinish ? last : Math.max(0, (window.scrollY / routeLength) * last));
+      atFinish.current = window.scrollY >= routeLength - 1;
+      setPosition(atFinish.current ? last : Math.max(0, (window.scrollY / routeLength) * last));
     };
     const update = () => {
       if (!frame) frame = requestAnimationFrame(measure);
