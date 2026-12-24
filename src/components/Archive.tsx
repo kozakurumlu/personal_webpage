@@ -5,7 +5,7 @@ import "./archive.css";
 
 type Props = {
   title: string;
-  type: "projects" | "essays" | "letter" | "contact" | "cv";
+  type: "projects" | "blog" | "letter" | "contact" | "cv";
   children: ReactNode;
 };
 
@@ -23,8 +23,8 @@ export function Archive({ title, type, children }: Props) {
           <NavLink reloadDocument to="/projects">
             Projects
           </NavLink>
-          <NavLink reloadDocument to="/essays">
-            Essays
+          <NavLink reloadDocument to="/blog">
+            Blog
           </NavLink>
           <NavLink reloadDocument to="/cv">
             CV

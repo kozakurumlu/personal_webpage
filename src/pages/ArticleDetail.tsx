@@ -2,7 +2,8 @@ import { useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Archive } from "@/components/Archive";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
-import { articles } from "@/lib/content";
+import Subscribe from "@/components/Subscribe";
+import { articles, posts } from "@/lib/content";
 import NotFound from "./NotFound";
 
 export default function ArticleDetail() {
@@ -10,14 +11,13 @@ export default function ArticleDetail() {
   const article = articles.find((item) => item.slug === slug);
   if (!article) return <NotFound />;
   const { meta, readingTimeMin, body } = article;
-  const list = articles.filter((item) => item.slug !== "disclaimer");
-  const next = list[(list.indexOf(article) + 1) % list.length];
+  const next = posts[(posts.indexOf(article) + 1) % posts.length];
   return (
     <Archive type="letter" title={meta.title}>
       <div className="reading-line">
-        <a href="/essays">
+        <a href="/blog">
           <ArrowLeft size={16} />
-          All essays
+          Back to Blog
         </a>
         <span>
           {meta.date &&
@@ -31,8 +31,9 @@ export default function ArticleDetail() {
         </span>
       </div>
       <MarkdownRenderer markdown={body} className="reading" />
+      {article.slug !== "disclaimer" && <Subscribe />}
       {next && next !== article && (
-        <a className="read-next" href={"/essays/" + next.slug}>
+        <a className="read-next" href={"/blog/" + encodeURIComponent(next.slug)}>
           Next · {next.meta.title}
           <ArrowRight />
         </a>

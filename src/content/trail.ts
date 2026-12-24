@@ -22,7 +22,7 @@ export const stops: Stop[] = [
     km: 10,
     title: "Eton College",
     text: "My fascination with ML began at Eton College. I published my first academic research at 16 and was a runner-up among 10,000 teams in the 2024 Earth Prize. As president of the Computer Science and Entrepreneurship Society, I interviewed founders and investors.",
-    links: [["Read the interviews", "/essays"]],
+    links: [["Read the interviews", "/blog"]],
   },
   {
     km: 21,
@@ -62,7 +62,7 @@ export const stops: Stop[] = [
     title: "Is this the end?",
     text: "I spent much of my gap year figuring out how to run 100 kilometres. But between runs, I read novels and philosophy to understand the why, which I'm still chasing.",
     links: [
-      ["Read my Essays", "/essays"],
+      ["Read my blog", "/blog"],
       ["Get in touch", "/contact"],
     ],
   },

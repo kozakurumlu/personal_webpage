@@ -93,8 +93,8 @@ export default function Index() {
             <a className="extras" href="/projects">
               Projects
             </a>
-            <a className="extras" href="/essays">
-              Essays
+            <a className="extras" href="/blog">
+              Blog
             </a>
             <a href="/cv">
               CV <ArrowUpRight size={16} />
@@ -209,7 +209,7 @@ export default function Index() {
           <footer>
             <a href="/cv">CV</a>
             <a href="/projects">Projects</a>
-            <a href="/essays">Essays</a>
+            <a href="/blog">Blog</a>
             <a href="/contact">Contact</a>
           </footer>
         </div>

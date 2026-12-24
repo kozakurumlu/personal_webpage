@@ -9,7 +9,7 @@ const Navigation = () => {
   const navigationItems = [
     { href: "/", label: "Trail" },
     { href: "/cv", label: "CV" },
-    { href: "/articles", label: "Articles" },
+    { href: "/blog", label: "Blog" },
     { href: "/projects", label: "Projects" },
     { href: "/contact", label: "Contact" },
   ];

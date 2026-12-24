@@ -18,10 +18,10 @@
 .archive-foot,
 .archive-foot a,
 .choices,
-.essay-tools,
-.essay-tools label,
-.essay-entry,
-.essay-entry span,
+.blog-tools,
+.blog-tools label,
+.blog-entry,
+.blog-entry span,
 .reading-line,
 .reading-line a,
 .read-next {
@@ -30,8 +30,8 @@
 }
 .archive-head,
 .archive-foot,
-.essay-tools,
-.essay-entry,
+.blog-tools,
+.blog-entry,
 .reading-line,
 .read-next {
   justify-content: space-between;
@@ -211,55 +211,55 @@
 .cv section span {
   font-size: 14px;
 }
-.essay-tools {
+.blog-tools {
   gap: 10px;
   flex-wrap: wrap;
   padding: 30px 0 24px;
 }
-.essay-tools h2 {
+.blog-tools h2 {
   font-size: 27px;
   letter-spacing: -.025em;
 }
-.essay-tools label {
+.blog-tools label {
   gap: 8px;
 }
-.essay-tools input {
+.blog-tools input {
   background: transparent;
   width: 145px;
   padding: 7px 0;
 }
-.essay-tools input::placeholder {
+.blog-tools input::placeholder {
   color: inherit;
   opacity: 0.75;
 }
-.essay-entry {
+.blog-entry {
   padding: 35px 0;
   gap: 16px;
   border-top: 1px solid var(--line);
 }
-.essay-entry h2 {
+.blog-entry h2 {
   font-size: clamp(32px, 3.8vw, 60px);
   letter-spacing: -0.047em;
   line-height: 1.08;
 }
-.essay-entry i {
+.blog-entry i {
   font: italic 22px/1.25 var(--serif);
 }
-.essay-entry span {
+.blog-entry span {
   white-space: nowrap;
   gap: 20px;
   font-size: 14px;
 }
-.essay-entry p {
+.blog-entry p {
   margin-top: 14px;
 }
-.essay-entry svg {
+.blog-entry svg {
   transition: translate 0.25s;
 }
-.essay-entry:hover svg {
+.blog-entry:hover svg {
   translate: 4px -4px;
 }
-.essay-entry:hover,
+.blog-entry:hover,
 .note:hover,
 .read-next:hover {
   color: #9b401e;
@@ -384,26 +384,26 @@
     gap: 15px;
     flex-wrap: wrap;
   }
-  .essay-tools {
+  .blog-tools {
     padding: 15px 0;
   }
-  .essay-tools label {
+  .blog-tools label {
     width: 100%;
   }
-  .essay-tools input {
+  .blog-tools input {
     width: 100%;
   }
-  .essay-entry {
+  .blog-entry {
     align-items: start;
     padding: 26px 0;
   }
-  .essay-entry i {
+  .blog-entry i {
     font-size: 19px;
   }
-  .essay-entry span {
+  .blog-entry span {
     gap: 4px;
   }
-  .essay-entry p {
+  .blog-entry p {
     font-size: 15px;
   }
   .reading-line,
@@ -436,5 +436,108 @@
     background: white;
     color: black;
     font-size: 10pt;
+  }
+}
+
+.subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 36px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.letter .subscribe {
+  margin-top: 50px;
+  border-top: 1px solid var(--line);
+}
+.subscribe-intro,
+.subscribe-fields {
+  display: flex;
+  align-items: center;
+}
+.subscribe-intro {
+  gap: 16px;
+}
+.subscribe-intro svg {
+  rotate: -7deg;
+  flex: none;
+}
+.subscribe h2 {
+  font-size: 27px;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+.subscribe p {
+  font-size: 14px;
+  color: #684458;
+}
+.subscribe a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.subscribe-fields {
+  flex: 1 1 320px;
+  max-width: 410px;
+  min-width: 0;
+  border: 1px solid #926d75;
+  border-radius: 7px;
+}
+.subscribe input {
+  background: transparent;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 6px 0 0 6px;
+}
+.subscribe input::placeholder {
+  color: #785563;
+}
+.subscribe button {
+  background: #3c1b30;
+  color: #fff6e8;
+  font-size: 15px;
+  font-weight: 550;
+  padding: 0 20px;
+  align-self: stretch;
+  margin: -1px;
+  border-radius: 0 7px 7px 0;
+}
+.subscribe button:hover {
+  background: #803d32;
+}
+.subscribe :focus-visible {
+  outline: 2px solid #9b401e;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .subscribe {
+    padding: 24px 0;
+    flex-direction: column;
+    align-items: start;
+  }
+  .subscribe-fields {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+  .subscribe-intro {
+    gap: 12px;
+  }
+  .subscribe-intro svg {
+    width: 44px;
+  }
+  .subscribe p {
+    font-size: 13px;
+  }
+  .subscribe button {
+    padding: 0 14px;
+  }
+}
+@media print {
+  .subscribe {
+    display: none;
   }
 }
