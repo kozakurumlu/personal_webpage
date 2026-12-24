@@ -46,8 +46,9 @@ When ready, set `draft: false` and deploy to production. The build updates
 `/blog` and [the RSS feed](https://koza.work/feed.xml) together. Keep filenames
 stable because each post URL is its feed ID. The interview disclaimer is excluded.
 
-The signup form posts directly to [follow.it](https://blog.follow.it/new-technology-out-of-the-box-newsletter-for-websites/).
-It uses the referring site and the RSS link in `index.html` to discover the feed.
+The form in `src/components/Subscribe.tsx` posts directly to follow.it’s
+[Koza Kurumlu Blog form](https://follow.it/follow-form/koza-kurumlu-blog).
+The action URL is public. Follow.it handles confirmation and delivery.
 Test subscriptions from koza.work. No mailing list or keys are stored here.
 
 Run `node --test blogFeed.test.mjs` with Node 22.18+ to test the feed.

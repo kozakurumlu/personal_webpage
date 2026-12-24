@@ -3,7 +3,7 @@ export default function Subscribe() {
     <form
       className="subscribe"
       aria-labelledby="subscribe-title"
-      action="https://api.follow.it/subscribe"
+      action="https://api.follow.it/subscription-form/SHNuNk14NElPRUpsYldRUEF6MWplRmh4K1FPZ0UyK0xlZHROb1Z0RTdOOTVLVmF5cU12NnNHcVhiYkNYQ2JvODhRL3JONlBUNHlLMzRpZVgweHBUL1pVbUlDZmczcFV0NWZGOERuQ1pud2M5NzRXejY5cCtTZHlVT3ZlNzYzNi98VC9UVVViYm1pSFZWdU1pWXdxNElzYUk2MkkwNEJYOXlxYmZ3aUtJaU1NST0=/8"
       method="post"
       target="_blank"
       rel="noopener"
