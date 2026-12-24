@@ -30,7 +30,8 @@ export default function MarkdownRenderer({ markdown, className }: Props) {
       const angleLinkMatch = remaining.match(/<([^>]+)>/);
       const boldMatch = remaining.match(/\*\*([^*]+)\*\*/);
       // For italic, match *text* but ensure it's not part of ** (bold pattern already checked first)
-      const italicMatch = remaining.match(/\*([^*]+)\*/);
+      // Asterisks in names like M87* and Sagittarius A* are literal.
+      const italicMatch = remaining.match(/(?<![\p{L}\p{N}*])\*(?!\s)([^*]+)\*/u);
 
       // Find the earliest match
       let earliestMatch: { type: string; index: number; match: RegExpMatchArray } | null = null;
@@ -161,6 +162,26 @@ export default function MarkdownRenderer({ markdown, className }: Props) {
     if (inCode) {
       codeLines.push(line);
       i++;
+      continue;
+    }
+
+    // An image on its own line can be followed by a caption in the same block.
+    const image = line.match(/^!\[([^\]]*)\]\((\/blog-images\/[^)]+)\)$/);
+    if (image) {
+      const [, alt, src] = image;
+      const caption = [];
+      i++;
+      while (i < lines.length && lines[i].trim() && !lines[i].startsWith("![")) {
+        caption.push(lines[i++]);
+      }
+      nodes.push(
+        <figure key={`figure-${nodes.length}`}>
+          <a href={src} target="_blank" rel="noopener noreferrer">
+            <img src={src} alt={alt} decoding="async" />
+          </a>
+          {caption.length > 0 && <figcaption>{renderTextWithLinks(caption.join(" "))}</figcaption>}
+        </figure>
+      );
       continue;
     }
 

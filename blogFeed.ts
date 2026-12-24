@@ -10,7 +10,7 @@ function xml(text: string) {
 }
 
 export function renderFeed(files: Record<string, string>) {
-  const posts = blogPosts(buildFromFiles(files).list);
+  const posts = blogPosts(buildFromFiles(files).list).filter(({ meta }) => meta.notify !== false);
   const items = posts.map(({ slug, meta }) => {
     const link = origin + "/blog/" + encodeURIComponent(slug);
     const date = meta.date && new Date(meta.date);

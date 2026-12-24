@@ -31,6 +31,12 @@ export default function ArticleDetail() {
         </span>
       </div>
       <MarkdownRenderer markdown={body} className="reading" />
+      {meta.original && (
+        <p className="original-publication">
+          <a href="https://medium.com/@koza.kurumlu">Koza Kurumlu</a> ·{" "}
+          <a href={meta.original}>Originally published on Medium</a>
+        </p>
+      )}
       {article.slug !== "disclaimer" && <Subscribe />}
       {next && next !== article && (
         <a className="read-next" href={"/blog/" + encodeURIComponent(next.slug)}>

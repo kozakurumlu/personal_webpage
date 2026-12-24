@@ -2,6 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { renderFeed } from "./blogFeed.ts";
 
+test("importing archive posts leaves the newsletter feed unchanged", () => {
+  const existing = { "today.md": "# Today's post" };
+  assert.equal(renderFeed({
+    ...existing,
+    "archive.md": "---\ntitle: Archived post\nnotify: false\n---\nOlder writing",
+  }), renderFeed(existing));
+});
+
 test("a draft enters the feed at publication, without the interview disclaimer", () => {
   const files = {
     "disclaimer.md": "# Disclaimer",

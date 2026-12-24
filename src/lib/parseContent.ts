@@ -11,6 +11,8 @@ export type ContentMeta = {
   tags?: string[];
   summary?: string;
   draft?: boolean;
+  original?: string;
+  notify?: boolean;
   image?: string;
   location?: string;
 };

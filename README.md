@@ -45,6 +45,8 @@ out of the feed. The date controls ordering. It does not schedule publication.
 When ready, set `draft: false` and deploy to production. The build updates
 `/blog` and [the RSS feed](https://koza.work/feed.xml) together. Keep filenames
 stable because each post URL is its feed ID. The interview disclaimer is excluded.
+When importing older writing, set `notify: false` to publish it on the Blog
+without adding it to the email feed. Keep that flag in place after publication.
 
 The form in `src/components/Subscribe.tsx` posts directly to follow.it’s
 [Koza Kurumlu Blog form](https://follow.it/follow-form/koza-kurumlu-blog).

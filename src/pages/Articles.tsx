@@ -39,6 +39,13 @@ export default function Articles() {
         return (
           <a className="blog-entry" href={"/blog/" + encodeURIComponent(slug)} key={slug}>
             <div>
+              {meta.date && (
+                <time dateTime={meta.date}>
+                  {new Date(meta.date).toLocaleDateString("en-GB", {
+                    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+                  })}
+                </time>
+              )}
               <h2>{name}</h2>
               {rest.length > 0 && <i>{rest.join(": ")}</i>}
               <p>{meta.summary}</p>

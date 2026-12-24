@@ -242,6 +242,12 @@
   letter-spacing: -0.047em;
   line-height: 1.08;
 }
+.blog-entry time {
+  display: block;
+  margin-bottom: 10px;
+  color: #684458;
+  font-size: 14px;
+}
 .blog-entry i {
   font: italic 22px/1.25 var(--serif);
 }
@@ -273,11 +279,16 @@
   background:
     linear-gradient(#ffd4ac 8%, #ffd5b4d9 54%, transparent),
     url("/trail/camp.webp") center 60% / cover;
-  height: clamp(360px, 34vw, 500px);
+  display: grid;
+  place-items: center;
+  height: auto;
+  min-height: clamp(360px, 34vw, 500px);
+  padding: calc(66px + clamp(20px, 4vh, 52px)) 0 82px;
 }
-.letter h1 {
+.letter .archive-art h1 {
+  position: static;
+  transform: none;
   font-size: clamp(42px, 5.4vw, 96px);
-  top: 49%;
   padding: 0 10%;
   letter-spacing: -0.045em;
 }
@@ -308,6 +319,34 @@
 }
 .reading hr {
   border-color: var(--line);
+}
+.reading figure {
+  margin: 1.6em auto;
+  break-inside: avoid;
+}
+.reading figure img {
+  margin: auto;
+  cursor: zoom-in;
+}
+.reading figcaption,
+.original-publication {
+  font: 14px/1.55 "DM Sans Variable", sans-serif;
+  color: #684458;
+  margin-top: 12px;
+}
+.reading figcaption {
+  text-align: center;
+}
+.reading figcaption > strong:first-child {
+  display: block;
+}
+.reading figcaption a,
+.original-publication a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.original-publication {
+  margin-top: 38px;
 }
 .read-next {
   margin-top: 60px;
@@ -357,8 +396,8 @@
   .archive h1 {
     font-size: clamp(52px, 10vw, 80px);
   }
-  .letter h1 {
-    font-size: clamp(36px, 6vw, 64px);
+  .letter .archive-art h1 {
+    font-size: clamp(min(9.5vw, 36px), 6vw, 64px);
     padding: 0 5%;
   }
   .archive-head {
@@ -409,6 +448,9 @@
   .reading-line,
   .archive-foot {
     font-size: 13px;
+  }
+  .reading-line {
+    flex-wrap: wrap;
   }
 }
 @media print {
