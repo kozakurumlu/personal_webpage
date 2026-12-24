@@ -14,8 +14,15 @@ const experience = [
     "Built SQL tools for a search agent, evaluated tool selection and compared prompt optimisation with fine-tuning.",
   ],
   [
+    "CMU AI Club",
+    "Dec 2026 – present",
+    "President",
+    "I lead a weekly ML reading group and two projects launching in spring 2027. One team will train a 2B-parameter language model from scratch. The other will use a world model to teach a robotic arm to play nine-ball pool.",
+    "https://cmuaiclub.com",
+  ],
+  [
     "Arc Project",
-    "May 2026 – present",
+    "May – Dec 2026",
     "Engineer",
     "Built the distance measurement system for a 24-hour relay across 50 treadmills, from magnetic sensors to live standings.",
   ],
@@ -59,10 +66,12 @@ export default function CV() {
       </section>
       <section>
         <h2>Experience</h2>
-        {experience.map(([place, date, role, details]) => (
+        {experience.map(([place, date, role, details, url]) => (
           <div className="border-t py-4 break-inside-avoid" key={place}>
             <div className="flex flex-wrap justify-between gap-x-3">
-              <strong>{place}</strong>
+              <strong>
+                {url ? <a className="underline" href={url}>{place}</a> : place}
+              </strong>
               <span>{date}</span>
             </div>
             <p className="italic mb-1">{role}</p>
