@@ -5,146 +5,122 @@ tags: [Interviews]
 summary: On failure, luck, hiring, founders, and why Silicon Valley still wins.
 draft: false
 ---
-Check the disclaimer before reading: [Interview Disclaimer](/disclaimer)
+[How I write up these interviews](/blog/disclaimer)
 
 ---
-Matt Cohler wore his school tie to our interview. The same one from Saint Bernard's in New York.  
+Matt Cohler wore his old school tie to our interview, the one from St. Bernard’s in New York.
 
-A guy who was employee #1 at LinkedIn, employee #5 at Facebook and became a Benchmark partner at 30. But he started the conversation talking about failure.
+He’d been on LinkedIn’s founding team, joined Facebook as one of its first five hires and made partner at Benchmark, but he opened our conversation by talking about failure.
 
 ## The Luckiest Failure
 
-Matt tried to drop out of Yale. Twice.  
-First to play music. Then to work at a startup in China.
+Matt tried to drop out of Yale twice, first to play music and then to work at a startup in China.
 
-Both times, he went back. Graduated in 2001, two years "late."
+Both times he went back, and he therefore graduated in 2001, which was two years late.
 
-That delay turned out to be everything.  
-Had he graduated in 1999, he would've walked straight into the dot-com mania and probably taken some "stupid job at a doomed startup" like everyone else. Instead, he hit the market right when the bubble had just popped, at a moment when everyone else was running away from tech.
+This delay benefited him more than he could imagine. He reckons that if he’d graduated in 1999, during the dot-com boom, he’d have taken some “stupid job at a doomed startup”. By the time he graduated, the bubble had burst and many graduates were looking elsewhere.
 
-After the bubble burst, "B2B meant back to banking. B2C meant back to consulting."
+As Matt put it, “B2B meant back to banking. B2C meant back to consulting.”
 
-Therefore, the ecosystem was tiny, everyone knew each other, and there was room to move without fighting through crowds. The lesson here is that timing matters enormously; you can't control it, but you can position yourself to benefit when the moment comes.
+That left a surprisingly small group of people who still wanted to work in Silicon Valley. Getting to know them was easier than it would have been two years earlier.
 
+## How He Joined LinkedIn and Facebook
 
-## How He Got LinkedIn and Facebook
+Matt took a job at McKinsey in Palo Alto. He didn’t plan to stay long. Sundar Pichai, now Google’s CEO, worked down the hall.
 
-After coming back from China and finishing at Yale, Matt needed a job. McKinsey was hiring in Palo Alto because literally nobody wanted to be there, so he took it without planning to stay long. The person working down the hall from him? Sundar Pichai, who's now running Google. It was a tiny ecosystem of those who still believed in the Valley.
+A friend at the office introduced him to Reid Hoffman. They arranged to meet for a 20-minute coffee. Six hours later, they were still talking.
 
-A friend at the office introduced him to Reid Hoffman, and they met for what was supposed to be a 20-minute coffee. Six hours later, they were still talking.
+“I just wanted to work for this guy,” Matt told me. “I didn’t care what the job was.”
 
-"I just wanted to work for this guy," Matt told me. "I didn't care what the job was."
+Reid was working on two ideas. One was what Matt called a “digital time capsule thing”. The other was LinkedIn. Matt had chosen whom he wanted to work for before he’d chosen the company.
 
-Reid was starting two companies at the time. One was a "digital time capsule thing”, and the other was LinkedIn. Matt picked a person over a company, and that turned out to be the move that changed everything.
+Matt described it as an apprenticeship. His advice to anyone who wouldn’t call themselves a “10x engineer” was to find someone exceptional and work closely enough to see how they think. Working with Reid also introduced him to much of Silicon Valley.
 
-This is the play if you're not a 10x engineer, he said: find someone exceptional, attach yourself to them, and learn everything you possibly can. Reid knew everyone in Silicon Valley, so Matt met everyone through him. It was an apprenticeship.
+Matt [met Mark Zuckerberg in 2004](https://techcrunch.com/2008/06/19/the-matt-cohler-exit-interview/). When Facebook needed help recruiting engineers, Reid recommended him. Matt joined in early 2005.
 
-When Facebook needed someone to recruit engineers in 2004, Reid recommended Matt. He made the jump.
+## “Right Place, Right Time. Next Question.”
 
-## "Right Place, Right Time. Next Question."
+Matt told me about a question someone asked Lei Zhang, the founder of Hillhouse. What did he owe his success to?
 
-Matt quoted Lei Zhang, who runs Hill House, one of China's biggest investment firms. Someone once asked Zhang what he attributed his incredible success to, and his answer was almost dismissive in its simplicity: "Right place, right time. Next question."
+“Right place, right time. Next question.”
 
-There's genuine humility in that response, but there's also a lot of truth. Matt was quick to point out, though, that luck isn't purely random. You can actually increase your odds in a few specific ways.
+How much say do you have in being in the right place at the right time? Matt thought you could improve your odds in three ways.
 
-* Lots of reps. More lottery tickets = more chances.
-* Be where things happen. You won't get wet in the desert.
-* Stay curious and open. Lucky people notice opportunities others miss.
+* Try enough things to give yourself more chances.
+* Spend time where the work you care about is happening.
+* Stay curious enough to notice an opportunity you weren’t looking for.
 
-Matt referenced a study that illustrates this. Researchers gave subjects a newspaper and asked them to count the photos inside as quickly as possible. A few pages in, there was a block of text that read: "Stop counting. There are 47 photos."
+He mentioned [an experiment by psychologist Richard Wiseman](https://cdn.centerforinquiry.org/wp-content/uploads/sites/29/2003/05/22164720/p26.pdf). Wiseman asked people to count the photographs in a newspaper. On the second page, a large message gave away the answer. There were 43.
 
-The people who self-identified as "lucky" in their lives saw it and finished quickly. The "unlucky" ones kept counting, heads down, missing what was right in front of them.
+People who described themselves as lucky tended to spot the message. Those who considered themselves unlucky were more likely to keep counting.
 
 ## The Only Reason Companies Fail
 
-I asked Matt about the most common mistake founders make, and his answer was almost offensively simple.
+When I asked Matt about the most common mistake founders make, he answered a slightly different question.
 
-"Why do companies fail? There's only one reason. They run out of money."
+“Why do companies fail? There’s only one reason. They run out of money.”
 
-That's it. Every other problem, bad hires, bad product, bad timing, eventually becomes a cash problem if you let it go long enough. The most important thing, before any grand strategy or vision, is simply not going bankrupt.
+His point was that a bad hire, a product nobody wants and a mistimed launch can all leave a founder with the same problem. How much time can you afford to spend fixing the mistake?
 
 ## On Hiring (and Firing)
 
-Matt spent years recruiting. Here's what he looks for:
+Matt spent years recruiting. He looks for intelligence, curiosity, character and what he calls humility without modesty. He wants someone ambitious enough to attempt something difficult and humble enough to recognise how much they have to learn.
 
-* Intelligence (obvious)
-* Curiosity (less obvious, more important)
-* Humility without modesty: you want people who know they're not special snowflakes but are still wildly ambitious
-* Character: hard to assess, but crucial
+For experienced hires, he suggested speaking to former colleagues beyond the names on the candidate’s reference list. What you do with the answers depends on the job.
 
-For experienced hires, do back-channel references. Don't just call the names they give you. Call people they've actually worked with.
+One of the best founders Matt worked with had dreadful references. His former colleagues warned Matt to steer clear. They knew what he was like as an employee. How much could they tell Matt about what it would be like to back him as a founder?
 
-But here's the twist: great founders often get terrible references.
+Watching Zuckerberg also taught Matt something about when to let people go. As Matt put it, “Sevens kill companies.”
 
-One of the best founders Matt worked with had references that all said "disaster, stay away." As an employee? Sure. As a founder? Irrelevant. He crushed it.
-
-The flip side of hiring well is firing well, and Matt learnt this from watching Zuckerberg up close. His biggest insight on this front was: "Sevens kill companies."
-
-A 7/10 employee isn't obviously bad. They're fine, they do decent work, they don't cause problems. But "fine" compounds into mediocrity over time. You end up with a culture of people who are all pretty good, and nobody ever quite hits exceptional. The solution is to fire faster than feels comfortable, which is harder than it sounds because sevens don't give you an obvious reason to let them go.
+Someone you’d rate seven out of ten does decent work. There’s rarely an obvious reason to let them go. Matt’s concern was what happens when you make that judgement over and over again. You can end up with a team where everyone is competent and nobody is exceptional.
 
 ## What Makes a Great Founder
 
-Matt's checklist:
+Four qualities stood out to Matt.
 
-* Wild ambition without insanity (fine line)
-* Ability to learn: the company grows exponentially; the founder must too.
-* Curiosity without distractibility: always listening; not always changing direction.
-* A calling, not a choice: "Starting a company shouldn't really be a decision. It should feel like: I have to do this."
+* The ambition to attempt something most people would dismiss.
+* The ability to learn as quickly as the company grows.
+* Enough curiosity to listen to new ideas without changing direction every week.
+* A feeling that they have to build this particular company.
 
-I asked him: how do you spot outlier founders early?
-
-He quoted Paul Graham:
-
-> "After I meet someone, I notice I came away a little bit afraid. Not scared, but uneasy, that’s a signal for me.”
+I asked him how he recognised those founders early. He recalled something Paul Graham had said about leaving a meeting with a particularly impressive founder and feeling a little uneasy, almost afraid.
 
 ## PAM > TAM
 
-VCs love talking about TAM: Total Addressable Market. How big is the market today?
+Investors often ask about TAM, or total addressable market. Matt prefers to ask about PAM, the potential addressable market. How big could the market become if this particular founder built the right product?
 
-Matt thinks that's backwards.
+Take Netflix. If you’d sized the opportunity by counting the people willing to rent DVDs by post, you’d have spent a lot of time thinking about inventory, delivery times and broken discs.
 
-If a market is already big, it's already served. Capitalism is viciously competitive. No room for a startup.
-
-He prefers PAM: Potential Addressable Market.
-
-What could this become if the right founder built the right product at the right time?
-
-Netflix started as a DVD-by-mail company. It was a pretty good business, but not incredible. It had several issues, like annoying inventory management, slow delivery, and shiny discs that break. The Netflix we know today is one of the most valuable media companies on earth. You had to look at Reed Hastings early on and see that this was a person who would keep levelling up, who would transform the business into something unrecognisable from where it started.
+The harder question was whether Reed Hastings could take a business built around posting DVDs and turn it into something that no longer needed them.
 
 ## On Dropping Out
 
-I asked Matt what he'd tell a 21-year-old who was debating whether to stay in school or leave to start something. Given his own winding path through Yale, I expected him to be romantic about dropping out.
+I asked Matt what he’d tell a 21-year-old who was debating whether to stay in school or leave to start something. Given his own winding path through Yale, I expected him to be romantic about dropping out.
 
-He wasn't.
+He wasn’t.
 
-"Dropping out isn't a virtue. Finishing school isn't either. Neither one is intrinsically good or bad."
+“Dropping out isn’t a virtue. Finishing school isn’t either. Neither one is intrinsically good or bad.”
 
-He said the filter that should be used is: "Does it feel like a calling, or are you forcing it?"
+He suggested asking yourself, “Does it feel like a calling, or are you forcing it?”
 
-If you're sitting there thinking, "I should probably start a company," you probably shouldn't. But if you're feeling "I have to build this thing, I literally cannot do it", that's different. That compulsion is what gets you through the brutally hard parts.
+There’s a difference between wanting to start a company and having an idea you can’t leave alone. Matt thought the latter was much more likely to sustain you when things got difficult.
 
 ## The Best Place to Build
 
-When someone asked about building companies in the UK, Matt was diplomatic but also pretty blunt.
+When someone asked about building a company in the UK, Matt praised the quality of British universities. He thought you could start a company almost anywhere.
 
-You can start a company anywhere in the world, and there's no meaningful difference in where you begin. But if you want to scale a venture-backed tech company, Silicon Valley wins.
+His answer changed when the question turned to scaling a venture-backed technology company. In his experience, Silicon Valley still has the greatest concentration of engineers, investors and founders who have already done it.
 
-The network effects, the talent density, the capital concentration, the ecosystem of people who've done it before: "nothing else comes close". Matt has looked at every other market in the world, and his conclusion is always the same.
-
-The UK has incredible academic talent, pound-for-pound, among the best anywhere. But for scaling tech companies? It’s the Valley.
-
-"If you only listen to one thing I say: just go to Silicon Valley," he said.
+His advice was emphatic. “If you only listen to one thing I say, just go to Silicon Valley.”
 
 ## The Privilege of Failure
 
-Here's what stuck with me most from the whole conversation.
+I kept thinking about Matt’s two attempts to leave Yale.
 
-Most outcomes in life follow a bell curve. A little better than average, a little worse, clustered around the middle. But the tech ecosystem runs on power laws, where a few things are way out there on the extreme end of the distribution.
+At school, the next decision usually seems obvious. Do well in your GCSEs, pick the right A-levels and get into a good university. Once you’ve done that, how do you decide what to try next?
 
-The culture of "succeed at every milestone": GCSEs, A-levels, get into the right university, hit the next checkpoint, trains you to optimise for the safe middle of the curve. That's fine for school, but it's the wrong mindset for anything entrepreneurial.
+Matt’s advice was to start by figuring out what you don’t want to do. Try something long enough to find out where you struggle. Then ask yourself whether you care enough to get better at it.
 
-Matt's advice flips the usual framing on its head. Don't try to figure out what you want to do. Instead, figure out what you don't want to do. Try things, fail at them, learn what you're bad at, learn what you don't care about getting better at.
+His reasoning had a lot to do with how uneven the rewards are in technology. A single success can outweigh a long series of failures. If you’ve spent years trying to get every decision right, it can take a while to get comfortable with those odds.
 
-Once you've eliminated enough options, you'll have clarity about what's left.
-
-"Good judgement comes from experience," he said. "And experience comes from bad judgement."
+“Good judgement comes from experience,” he said. “And experience comes from bad judgement.”

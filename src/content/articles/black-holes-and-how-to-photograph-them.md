@@ -9,79 +9,75 @@ notify: false
 
 ![The glowing ring surrounding the shadow of the black hole in M87](/blog-images/black-holes-and-how-to-photograph-them/m87.webp)
 
-## Introduction
+If light can’t escape a black hole, where did the light in this photograph come from?
 
-In this article, we will go through what a black hole is, and how scientists have produced an image of the black hole at the centre of the M87 galaxy? What are the struggles of producing this image? And once this image is produced, what’s the point of it? What does it prove?
+The orange ring shows radio waves emitted by hot gas around the black hole. The colour was added to make the intensity of those waves visible. What took me longer to understand was the dark patch in the middle. Why does it look so much bigger than the event horizon?
 
-## What is a black hole?
+## What are we looking at?
 
-A black hole is a location in space where gravity is so great that even light can not escape. The reason for this is due to a singularity within the black hole which is infinitely dense. Before we move on further we need to understand the components of a black hole, as they will be mentioned throughout the article. Below in figure 1, we see an annotated graphic diagram of a black hole.
+The boundary of a black hole is called its **event horizon**. Once something crosses it, no signal it sends can ever reach us. For a black hole that isn’t spinning, the radius of that boundary is called the Schwarzschild radius.
+
+Gas falling towards a black hole usually has some sideways motion. As it spirals in, it can form a hot, luminous **accretion disc**. Figure 1 shows what that disc might look like from almost edge-on.
 
 ![Labelled diagram of a black hole and its accretion disk](/blog-images/black-holes-and-how-to-photograph-them/anatomy.webp)
-**Figure 1** [Source](https://www.blogger.com/blog/post/edit/2089899863575630627/3773195832763332021#): <https://www.nasa.gov/sites/default/files/thumbnails/image/bh_labeled.jpg>
+**Figure 1** Light from the far side of the disc bends around the black hole, making parts of the disc appear above and below it. [NASA’s guide to black hole anatomy](https://science.nasa.gov/universe/black-holes/anatomy/)
 
-In the figure above we can see the accretion disk, which is the ring of matter around the black hole, emitting light. This is a stable orbit of gas at millions of degrees Celsius. The event horizon is missing from the diagram. This is just the point of no return, such that even light being emitted away from it can’t escape. The radius of the event horizon is known as the Schwarzschild radius. Then there is the photon ring. This is the closest place light can orbit, however, this is not a stable orbit. We can only see light 2.6 Schwarzschild radii away, even though the event horizon is only 1. This is due to the warping of space-time, which will cause light to be trapped in the event horizon if it travels closer than the photon ring. The blackness caused by the warping of space-time is called the black hole’s shadow.
+Imagine tracing the light in the illustration backwards from your eye. Some paths lead straight to the near side of the disc. Others go part of the way around the black hole before reaching the far side. Light that loops around it can produce a series of narrow images near the edge of the shadow, known collectively as the photon ring.
 
-## How can we photograph them?
+Some paths lead back to the horizon. Against a bright background, those directions appear dark. This is why the **shadow** can look substantially larger than the horizon itself. The broad orange ring in the photograph includes emission from the surrounding gas. The telescope couldn’t resolve the much thinner rings formed by light looping around the black hole.
 
-Before we explore how we can photograph a black hole let’s go through some of the obstacles:
+## How do you photograph something so far away?
 
-**1. If light can’t escape from a black hole how can we produce an image of them?**
+The black hole at the centre of the galaxy Messier 87, known as M87*, has a mass of about [6.5 billion Suns](https://www.eso.org/public/news/eso1907/). It’s also about 55 million light-years away. From Earth, the bright ring measures [roughly 42 microarcseconds across](https://arxiv.org/abs/1906.11243). An arcsecond is one 3,600th of a degree. A microarcsecond is a millionth of that.
 
-We aren’t actually photographing the actual black hole, but a silhouette, and the light around it (as seen in figure 1). The black hole is very interactive with its environment; if a gas cloud or star gets too close it will be sucked in, and then this mass gets hot enough to emit light.
+Two choices determine how finely a telescope can distinguish details in the sky. One is the wavelength of light it observes. The other is the diameter of the telescope.
 
-**2. Will the light be obscured?**
+The Event Horizon Telescope (EHT) team observed at a wavelength of 1.3 millimetres. At that wavelength, radio waves from near the black hole can travel through the surrounding plasma and, in sufficiently dry weather, through Earth’s atmosphere. Even then, resolving the ring would take a telescope comparable in size to Earth.
 
-For us to observe the black hole the atmosphere must be transparent to the selected wavelength, and so should the galaxy and the plasma surrounding the black hole.
+The solution was to record the same signal at observatories thousands of kilometres apart. A radio wave reaches each telescope at a slightly different time. Each site records its signal against an extremely precise [atomic clock called a hydrogen maser](https://news.mit.edu/2017/seeing-black-holes-and-beyond-ALMA-0404). Later, computers align the recordings and measure how closely the signals from each pair of telescopes match.
 
-**3. How can we produce an image of a black hole so far away?**
+![Map of radio observatories and the long baselines between them](/blog-images/black-holes-and-how-to-photograph-them/array.webp)
+**Figure 2** Each line connects two radio observatories. The map shows a wider network than the stations that observed M87* in 2017. [More on the two telescope networks](https://www.eso.org/sci/publications/messenger/archive/no.177-sep19/messenger-no177-25-35.pdf)
 
-Although the M87* black hole is massive, 65 billion solar masses to be precise, it is 53.49 million light-years away from earth. This means that the shadow is roughly 40 microarc seconds wide. An arcsecond is 1/3600 of a degree of the sky, and there are a million microarc seconds in an arcsecond. To be able to produce an image you would need a satellite dish as big as the earth.
+This technique is called **very long baseline interferometry**. At a given wavelength, the farther apart the dishes appear from the source, the finer the detail the pair can pick out. It doesn’t give them the light-collecting area of a solid dish spanning the same distance.
 
-To be able to capture the black hole properly we need a wavelength so small that it can be transparent to the plasma around the black hole, but it must be big enough to be transparent to our atmosphere. The event horizon team, of 200 individual scientists around the world, found that 1.3mm is the ideal wavelength.
+There’s another catch. Each pair samples only part of the information needed to make an image. As Earth turns, the orientation of each pair changes relative to the black hole. Over several hours, the same two telescopes can fill in more of the picture.
 
-Next, they consider how they can make a satellite dish that big, or imitate a dish that big. There is a technique called interferometry which does exactly that. This pretends that you have an earth-sized telescope by combining the various telescopes around the world and making them behave collectively, by having them talk to each other in a way that makes the whole. Since each telescope will receive the radio waves at different times, then the incoming waves are time-tagged with a hydrogen maser clock. Next, the data is collected from each telescope and sent to a processor. Here the waves are matched and this produces a result similar to if you had an earth size dish. These combined radio waves can then produce an image. Interferometry doesn’t collect the same amount of light that a massive dish would, but the resolution is going to correspond with a telescope of that size. The event horizon telescope array can be seen below in figure 2.
+That makes bad weather at one site especially costly. Lose one telescope and you lose every pair that includes it.
 
-![Map of the radio telescopes working together as the Event Horizon Telescope](/blog-images/black-holes-and-how-to-photograph-them/array.webp)
-**Figure 2** [Source](https://www.blogger.com/blog/post/edit/2089899863575630627/3773195832763332021#): <https://www.nasa.gov/sites/default/files/thumbnails/image/bh_labeled.jpg>
+## What can the image tell us about gravity?
 
-The rotation of the earth helps the telescopes collect more data, compared to if they were single points in space.
-
-It is also a trouble to find the perfect time to observe the black hole. All the locations around the world have to have good weather, no technical issues and enough personnel at the same time. As well as the earth, it’s important to pick a time when the conditions around the black hole are also suitable.
-
-## Why do we photograph them?
-
-Scientists don’t spend heaps of money on photographing a black hole just for the fun of it, so what value does this photo have and why did it need to be taken? To understand why let’s quickly understand the basics of Einstein’s general relativity.
-
-General relativity is an extension of special relativity but specifically looks at gravity. It is Einstein’s idea of how gravity works within space-time. In short, gravity warps space-time the same way a bowling bowl would warp a trampoline. This concept is illustrated below in the figure. As well as this, since light travels in a straight line within space-time, light can also appear warped.
+Einstein’s general theory of relativity describes gravity in terms of the curvature of space-time. Light follows the straightest paths available to it in that geometry. Near a black hole, those paths can look remarkably curved to a distant observer.
 
 ![An illustration of how a massive object curves space-time](/blog-images/black-holes-and-how-to-photograph-them/relativity.webp)
-**Figure 3** [Source](https://www.blogger.com/blog/post/edit/2089899863575630627/3773195832763332021#): <https://www.discovermagazine.com/the-sciences/20-things-you-didnt-know-about-relativity>
+**Figure 3** The familiar rubber-sheet illustration gives a sense of curvature, though it leaves out the time dimension. [Discover](https://www.discovermagazine.com/the-sciences/20-things-you-didnt-know-about-relativity)
 
-One of the reasons for taking an image of a black hole is to test if general relativity fails somewhere, especially at the climax of gravity. It is expected to fail at some point because general relativity isn’t compatible with quantum mechanics. But will it fail around black holes? Another reason is to find contradictions, as what quantum mechanics predicts and what general relativity predicts are different. And finally, to test if the current theories of how our universe operates work in such extreme gravitational settings. Black holes are a part of the universe, so our theories should apply there as well.
-
-On the 10th of April 2019, an image of the M87* black hole was released. This can be seen below in figure 4.
+Astronomers already had estimates of the mass of M87* from the motion of nearby stars. Given a mass and a distance, general relativity predicts how large the shadow should appear. That gave the team something to compare with the image it [released on 10 April 2019](https://www.bbc.co.uk/news/science-environment-47873592).
 
 ![The first published image of the black hole in M87](/blog-images/black-holes-and-how-to-photograph-them/first-image.webp)
-**Figure 4** [Source](https://www.blogger.com/blog/post/edit/2089899863575630627/3773195832763332021#): <https://www.bbc.co.uk/news/science-environment-47873592>
+**Figure 4** The first published image of M87*. [Event Horizon Telescope Collaboration via ESO](https://www.eso.org/public/images/eso1907a/)
 
-So does this image support Einstein’s theory? First, of, all the features are recognizable. We see the accretion disk, the shadow and one side is even brighter due to Doppler’s beaming. More precisely though: by knowing exactly how far away the black hole is and its size scientists can calculate the diameter of the shadow within the image nearly perfectly (with an error margin of 4%). And if general relativity is correct the expected value should correlate with the value retrieved from analysing the image. The values were the same and general relativity’s prediction of a black hole is supported, yet again.
+The ring is brighter on one side. Gas moving towards us at a substantial fraction of the speed of light can appear brighter than gas moving away, an effect called relativistic beaming.
 
-## New discovery
+To interpret the size of the ring, the team compared the image with simulations of light travelling through hot gas around a black hole. The inferred mass agreed with estimates from stellar motions. What impressed me was that two measurements made at such different distances from the black hole could give the same answer within their uncertainties.
 
-Just as I was writing this article, new information was released by the National Science Foundation: a new image of another black hole, Sagittarius A*, was produced. This black hole is at the centre of our galaxy, see the comparison between both the black holes below in figure 5.
+## A second image, closer to home
+
+On 12 May 2022, four days after I first published this piece, the EHT team [released an image of Sagittarius A*](https://www.eso.org/public/news/eso2208-eht-mw/), the black hole at the centre of the Milky Way.
 
 ![The black holes in M87 and the Milky Way compared](/blog-images/black-holes-and-how-to-photograph-them/comparison.webp)
-**Figure 5** Source: <https://www.latimes.com/science/story/2022-05-12/astronomers-capture-first-image-milky-way-galaxy-black-hole>
+**Figure 5** M87* on the left and Sagittarius A* on the right. [Los Angeles Times](https://www.latimes.com/science/story/2022-05-12/astronomers-capture-first-image-milky-way-galaxy-black-hole)
 
-Although the images look similar, M87* is 1000 times larger, but also much further away. Taking the image of Sagittarius A* also has its hurdles. Since the black hole is much smaller, plasma orbits around it in mere hours or even minutes, whereas it takes weeks and days to orbit around M87*. This causes Sagittarius A* to look different every minute. Therefore the EHT (Event Horizon Telescope), took 5 petabytes of data and produced and produced a series of images, see figure 6 below.
+Sagittarius A* has a mass of about four million Suns. M87* is over a thousand times as massive, but it’s also much farther away. The two rings occupy surprisingly similar angles in our sky.
+
+You might expect the nearer black hole to be easier to photograph. The problem is how quickly the gas moves around it. Gas close to M87* takes days or weeks to complete an orbit. Close to Sagittarius A*, an orbit can take minutes. In the hours it takes Earth to turn enough to fill in the picture, the subject has changed.
 
 ![A grid of possible reconstructions of Sagittarius A* from the telescope data](/blog-images/black-holes-and-how-to-photograph-them/reconstructions.webp)
-**Figure** Source: <https://www.latimes.com/science/story/2022-05-12/astronomers-capture-first-image-milky-way-galaxy-black-hole>
+**Figure 6** A selection of possible reconstructions of Sagittarius A* from the observations. [Los Angeles Times](https://www.latimes.com/science/story/2022-05-12/astronomers-capture-first-image-milky-way-galaxy-black-hole)
 
-The EHT then took an average of all these images to produce the final images, see below.
+The team used several methods to produce thousands of reconstructions consistent with the data. The bright patches moved around from one reconstruction to another. The ring was much more consistent.
 
 ![Event Horizon Telescope image of Sagittarius A*](/blog-images/black-holes-and-how-to-photograph-them/sagittarius.webp)
-**Figure 7** Source: <https://news.mit.edu/2022/first-supermassive-black-hole-sagitarrius-0512>
+**Figure 7** The image of Sagittarius A* released by the EHT team, averaged from many reconstructions. [MIT News](https://news.mit.edu/2022/first-supermassive-black-hole-sagitarrius-0512)
 
-Once more, the shadow of this black hole was calculated to the nearest 5%, and again it corresponds with Einstein’s prediction, displaying general relativity doesn’t fail at black holes.
+The ring’s size agreed with what astronomers expected from tracking stars around Sagittarius A*. That’s the part of the photograph I find most striking. You can watch a star orbit for years, or collect radio waves from gas that moves around the black hole in minutes, and come to much the same conclusion about the mass at the centre.

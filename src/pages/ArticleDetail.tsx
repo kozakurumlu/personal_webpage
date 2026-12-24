@@ -33,8 +33,8 @@ export default function ArticleDetail() {
       <MarkdownRenderer markdown={body} className="reading" />
       {meta.original && (
         <p className="original-publication">
-          <a href="https://medium.com/@koza.kurumlu">Koza Kurumlu</a> ·{" "}
-          <a href={meta.original}>Originally published on Medium</a>
+          <a href="https://medium.com/@koza.kurumlu">Koza Kurumlu</a> · Revised for this blog ·{" "}
+          <a href={meta.original}>Original on Medium</a>
         </p>
       )}
       {article.slug !== "disclaimer" && <Subscribe />}
