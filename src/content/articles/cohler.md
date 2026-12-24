@@ -10,7 +10,7 @@ draft: false
 ---
 Matt Cohler wore his old school tie to our interview, the one from St. Bernard’s in New York.
 
-He’d been on LinkedIn’s founding team, joined Facebook as one of its first five hires and made partner at Benchmark, but he opened our conversation by talking about failure.
+In my notes, Matt was employee #1 at LinkedIn, employee #5 at Facebook and a partner at Benchmark at 30, but he opened our conversation by talking about failure.
 
 ## The Luckiest Failure
 
